@@ -11,8 +11,8 @@
 		</span>
 		<div class="mb-10 flex flex-col items-center gap-4 md:flex-row">
 			<div class="flex items-center gap-4">
-				<UiButton to="/contact">Contact Me</UiButton>
-				<UiButton to="/downloads">Download CV</UiButton>
+				<UiButton to="/contact/">Contact Me</UiButton>
+				<UiButton to="/downloads/">Download CV</UiButton>
 			</div>
 			<div class="flex items-center gap-4">
 				<a

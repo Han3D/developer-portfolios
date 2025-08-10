@@ -23,7 +23,7 @@ const activeRoute = useRoute().path
 
 const links = [
 	{ name: 'Home', to: '/', icon: 'lucide:house' },
-	{ name: 'Contact', to: '/contact', icon: 'lucide:mail' },
-	{ name: 'Downloads', to: '/downloads', icon: 'lucide:folder' },
+	{ name: 'Contact', to: '/contact/', icon: 'lucide:mail' },
+	{ name: 'Downloads', to: '/downloads/', icon: 'lucide:folder' },
 ]
 </script>
