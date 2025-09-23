@@ -84,7 +84,6 @@ useSchemaOrg([
 
 defineRouteRules({
 	prerender: true,
-	sitemap: { changefreq: 'yearly', priority: 0.7 },
 })
 
 const recaptcha: Ref<IReCaptchaComposition | undefined> = ref(undefined)
@@ -112,9 +111,9 @@ const state = ref<ContactForm>({
 })
 
 const schema = z.object({
-	name: z.string().min(5, 'Name is required'),
-	email: z.string().email('Invalid email address'),
-	message: z.string().min(1, 'Message is required'),
+	name: z.string().min(5, { error: 'Name is required' }),
+	email: z.email({ error: 'Invalid email address' }),
+	message: z.string().min(1, { error: 'Message is required' }),
 })
 
 const sendSuccess = ref(false)
@@ -131,7 +130,6 @@ async function sendContact() {
 			loading.value = false
 			return
 		}
-
 		const token = await getRecaptcha()
 		if (!token) {
 			console.error('Failed to get reCAPTCHA token')

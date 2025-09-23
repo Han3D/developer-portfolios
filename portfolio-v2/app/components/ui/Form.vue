@@ -5,12 +5,12 @@
 </template>
 
 <script setup lang="ts">
-import type { ZodIssue, ZodObject } from 'zod'
-import { ZodError } from 'zod'
+import type { ZodObject, ZodRawShape } from 'zod'
+import { ZodError, z } from 'zod'
 
-const props = defineProps<{
+const { state, schema } = defineProps<{
 	state: any
-	schema: ZodObject<any, any, any> // Adjusted type for ZodObject
+	schema: ZodObject<ZodRawShape> // Adjusted type for ZodObject
 }>()
 
 const emit = defineEmits(['submit'])
@@ -30,19 +30,23 @@ const clearFieldError = (fieldName: string) => {
 	}
 }
 
-const validateField = async (fieldName: string, value: any) => {
+const validateField = async (fieldName: string) => {
 	touchedFields.value[fieldName] = true // Mark as touched when validation is triggered
-	const fieldSchema = props.schema.shape[fieldName]
-	if (!fieldSchema) return // Field not in schema
+	// const fieldSchema = schema.shape[fieldName]
+	// if (!fieldSchema) return // Field not in schema
 
 	try {
-		await fieldSchema.parseAsync(value)
+		await schema.parseAsync(state)
 		clearFieldError(fieldName)
 	} catch (error) {
 		if (error instanceof ZodError) {
+			console.log('➤ ~ validateField ~ error:', error.issues)
+
 			validationErrors.value = {
 				...validationErrors.value,
-				[fieldName]: error.errors.map((e: ZodIssue) => e.message),
+				[fieldName]: error.issues
+					.filter((e: z.core.$ZodIssue) => e.path[0] === fieldName)
+					.map((e) => e.message),
 			}
 		}
 	}
@@ -50,13 +54,13 @@ const validateField = async (fieldName: string, value: any) => {
 
 const validateForm = async () => {
 	// Mark all fields defined in the schema as touched
-	Object.keys(props.schema.shape).forEach((key) => {
+	Object.keys(schema).forEach((key) => {
 		touchedFields.value[key] = true
 	})
 
-	const result = await props.schema.safeParseAsync(props.state)
+	const result = await schema.safeParseAsync(state)
 	if (!result.success) {
-		validationErrors.value = result.error.flatten().fieldErrors as Record<
+		validationErrors.value = z.flattenError(result.error).fieldErrors as Record<
 			string,
 			string[] | undefined
 		>
@@ -72,27 +76,27 @@ provide('formContext', {
 	setTouched,
 	validateField,
 	clearFieldError,
-	formState: toRef(props, 'state'), // Provide reactive state
-	schema: toRef(props, 'schema'), // Provide reactive schema
+	formState: toRef(() => state), // Provide reactive state
+	schema: toRef(() => schema), // Provide reactive schema
 })
 
 // Optional: Watch for state changes to validate if touched
-watch(
-	() => props.state,
-	async (newState, oldState) => {
-		for (const key in newState) {
-			if (newState[key] !== oldState?.[key] && touchedFields.value[key]) {
-				await validateField(key, newState[key])
-			}
-		}
-	},
-	{ deep: true }
-)
+// watch(
+// 	() => state,
+// 	async (newState, oldState) => {
+// 		for (const key in newState) {
+// 			if (newState[key] !== oldState?.[key] && touchedFields.value[key]) {
+// 				await validateField(key)
+// 			}
+// 		}
+// 	},
+// 	{ deep: true }
+// )
 
 const onSubmit = async () => {
 	const isValid = await validateForm()
 	if (isValid) {
-		emit('submit', props.state)
+		emit('submit', state)
 	}
 }
 

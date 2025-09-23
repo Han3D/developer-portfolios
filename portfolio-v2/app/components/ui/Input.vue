@@ -4,13 +4,13 @@
 			:class="`bg-primary-800/40 group rounded-lg border ${
 				hasError && isTouched
 					? 'border-red-400'
-					: isFocused
+					: isFocused || model
 						? 'border-primary-600 transition-colors delay-200 duration-300'
 						: 'border-transparent transition-colors duration-300'
 			}`"
 		>
 			<motion.legend
-				:class="`ml-2 px-2 transition-colors duration-300 ${hasError && isTouched ? 'text-red-400' : isFocused ? 'text-primary-500' : 'text-primary-600'}`"
+				:class="`ml-2 px-2 transition-colors duration-300 ${hasError && isTouched ? 'text-red-400' : isFocused || model ? 'text-primary-500' : 'text-primary-600'}`"
 				:style="{ transform }"
 			>
 				{{ label }}
@@ -68,8 +68,8 @@ function onFocus(e: Event) {
 }
 
 // Watch the model value and update the label position
-watch(model, (newValue) => {
-	if (newValue) {
+watchEffect(() => {
+	if (model.value) {
 		y.set(0)
 	}
 })

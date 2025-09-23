@@ -1,13 +1,12 @@
 <template>
 	<div class="flex w-full flex-col">
 		<slot />
-		<span
-			v-if="fieldError && isFieldTouched"
-			:id="errorId"
-			class="mt-1 ml-1 text-sm font-medium text-red-400"
-		>
-			{{ fieldError }}
-		</span>
+		<div class="mt-1 ml-1 flex items-center gap-1.5" v-if="fieldError && isFieldTouched">
+			<Icon name="lucide:message-circle-warning" class="h-3 w-3 text-red-400" />
+			<span :id="errorId" class="text-sm font-medium text-red-400">
+				{{ fieldError }}
+			</span>
+		</div>
 	</div>
 </template>
 
@@ -30,16 +29,6 @@ const isFieldTouched = computed(() => {
 })
 
 const errorId = computed(() => `error-${name}`)
-
-// function onFocus() {
-// 	console.log('onFocus', name)
-// 	formContext?.setTouched(name, true)
-// }
-// function onBlur() {
-// 	console.log('onBlur', name)
-// 	formContext?.setTouched(name, true)
-// 	formContext?.validateField(name, formContext.state[name])
-// }
 </script>
 
 <!-- No style block needed, all handled by Tailwind -->
