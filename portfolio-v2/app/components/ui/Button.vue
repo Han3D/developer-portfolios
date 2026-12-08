@@ -1,8 +1,8 @@
 <template>
-	<a v-if="to" :href="to" :class="buttonClasses">
+	<NuxtLink v-if="to" :to="to" :class="buttonClasses">
 		<Icon v-if="icon" :name="icon" />
 		<slot />
-	</a>
+	</NuxtLink>
 	<button v-else :class="buttonClasses">
 		<span class="absolute inset-0 flex items-center justify-center">
 			<Icon v-if="loading" name="lucide:loader" class="animate-spin" />

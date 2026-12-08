@@ -4,9 +4,9 @@
 		class="hover:text-accent-500 flex items-center gap-2 text-sm font-medium transition-colors"
 	>
 		<!-- <Icon v-if="icon" :name="icon" /> -->
-		<a :href="to">
+		<NuxtLink :to="to">
 			{{ name }}
-		</a>
+		</NuxtLink>
 	</li>
 </template>
 

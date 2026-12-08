@@ -19,7 +19,8 @@
 </template>
 
 <script setup lang="ts">
-const activeRoute = useRoute().path
+const route = useRoute()
+const activeRoute = computed(() => route.path)
 
 const links = [
 	{ name: 'Home', to: '/', icon: 'lucide:house' },
