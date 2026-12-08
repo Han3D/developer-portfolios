@@ -49,10 +49,6 @@ export default defineNuxtConfig({
 		redirectToCanonicalSiteUrl: true,
 	},
 
-	sitemap: {
-		strictNuxtContentPaths: true,
-	},
-
 	robots: {
 		// Allow all bots to crawl the site
 		groups: [

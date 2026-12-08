@@ -44,7 +44,7 @@ useSchemaOrg([
 	}),
 ])
 
-defineOgImageComponent('Pergel', {
+defineOgImage('Pergel', {
 	headline: 'Greetings',
 	title: 'Johannes Hueber Portfolio',
 	siteLogo: '/img/logo.png',

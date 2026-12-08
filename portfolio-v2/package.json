@@ -11,10 +11,11 @@
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.165",
-    "@nuxt/fonts": "^0.11.4",
+    "@nuxt/fonts": "^1.0.0",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/scripts": "^0.11.13",
-    "@nuxtjs/seo": "^3.4.0",
+    "@nuxtjs/seo": "^6.1.0",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "@unhead/vue": "^2.1.19",
     "@vercel/analytics": "^1.6.1",
@@ -23,6 +24,7 @@
     "nodemailer": "^7.0.13",
     "nuxt": "^4.7.1",
     "nuxt-nodemailer": "^1.1.4",
+    "satori": "^0.64.3",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.47",
@@ -30,6 +32,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@nuxt/devtools": "^4.3.0",
     "@nuxt/eslint": "^1.17.0",
     "eslint": "^9.39.5",
     "eslint-plugin-prettier": "^5.5.7",
